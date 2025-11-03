@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <executable name="dist/default/production\SimpleTimer.X.production.hex">
+    <memory name="program">
+      <units>words</units>
+      <length>512</length>
+      <used>321</used>
+      <free>191</free>
+    </memory>
+    <memory name="data">
+      <units>bytes</units>
+      <length>23</length>
+      <used>14</used>
+      <free>9</free>
+    </memory>
+  </executable>
+</project>

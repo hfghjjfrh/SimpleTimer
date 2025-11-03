@@ -1,0 +1,783 @@
+
+
+Microchip MPLAB XC8 Assembler V3.00 build 20241204225717 
+                                                                                               Sun Nov 02 20:29:32 2025
+
+Microchip MPLAB XC8 C Compiler v3.00 (Free license) build 20241204225717 Og1 
+     1                           	processor	10F222
+     2                           	pagewidth 120
+     3                           	opt	flic
+     4                           	psect	cinit,global,class=ENTRY,space=0,merge=1,delta=2
+     5                           	psect	cstackBANK0,global,class=BANK0,space=1,delta=1,noexec
+     6                           	psect	maintext,global,class=CODE,space=0,split=1,delta=2
+     7                           	psect	config,global,abs,ovrld,class=CONFIG,space=4,delta=2,noexec
+     8                           	dabs	1,0x1C,4
+     9      000                     
+    10                           ; Generated 05/12/2024 GMT
+    11                           ; 
+    12                           ; Copyright © 2024, Microchip Technology Inc. and its subsidiaries ("Microchip")
+    13                           ; All rights reserved.
+    14                           ; 
+    15                           ; This software is developed by Microchip Technology Inc. and its subsidiaries ("Microch
+      +                          ip").
+    16                           ; 
+    17                           ; Redistribution and use in source and binary forms, with or without modification, are
+    18                           ; permitted provided that the following conditions are met:
+    19                           ; 
+    20                           ;     1. Redistributions of source code must retain the above copyright notice, this lis
+      +                          t of
+    21                           ;        conditions and the following disclaimer.
+    22                           ; 
+    23                           ;     2. Redistributions in binary form must reproduce the above copyright notice, this 
+      +                          list
+    24                           ;        of conditions and the following disclaimer in the documentation and/or other
+    25                           ;        materials provided with the distribution. Publication is not required when
+    26                           ;        this file is used in an embedded application.
+    27                           ; 
+    28                           ;     3. Microchip's name may not be used to endorse or promote products derived from th
+      +                          is
+    29                           ;        software without specific prior written permission.
+    30                           ; 
+    31                           ; THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    32                           ; INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS F
+      +                          OR
+    33                           ; PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIREC
+      +                          T,
+    34                           ; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO
+    35                           ; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS
+    36                           ; INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, ST
+      +                          RICT
+    37                           ; LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE U
+      +                          SE OF
+    38                           ; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    39                           ; 
+    40                           ; 
+    41                           ; Code-generator required, PIC10F222 Definitions
+    42                           ; 
+    43                           ; SFR Addresses
+    44      004                     fsr             equ	4
+    45      004                     fsr0            equ	4
+    46      000                     indf            equ	0
+    47      000                     indf0           equ	0
+    48      002                     pc              equ	2
+    49      002                     pcl             equ	2
+    50      003                     status          equ	3
+    51      000                     INDF            equ	0	;# 
+    52      001                     TMR0            equ	1	;# 
+    53      002                     PCL             equ	2	;# 
+    54      003                     STATUS          equ	3	;# 
+    55      004                     FSR             equ	4	;# 
+    56      005                     OSCCAL          equ	5	;# 
+    57      006                     GPIO            equ	6	;# 
+    58      007                     ADCON0          equ	7	;# 
+    59      008                     ADRES           equ	8	;# 
+    60      006                     _GPIO           set	6
+    61      006                     _TRISGPIO       set	6
+    62      007                     _ADCON0         set	7
+    63      031                     _GP1            set	49
+    64      033                     _GP3            set	51
+    65      030                     _GP0            set	48
+    66      032                     _GP2            set	50
+    67                           
+    68                           	psect	cinit
+    69      001                     start_initialization:	
+    70                           ; #config settings
+    71                           
+    72      001                     __initialization:
+    73      001                     end_of_initialization:	
+    74                           ;End of C runtime variable initialization code
+    75                           
+    76      001                     __end_of__initialization:
+    77      001  0064               	clrf	4
+    78      002  0AC2               	ljmp	_main	;jump to C main() function
+    79                           
+    80                           	psect	cstackBANK0
+    81      009                     __pcstackBANK0:
+    82      009                     ?_main:
+    83      009                     ??_main:	
+    84                           ; 1 bytes @ 0x0
+    85                           
+    86                           
+    87                           ; 1 bytes @ 0x0
+    88      009                     	ds	3
+    89      00C                     main@i:
+    90                           
+    91                           ; 2 bytes @ 0x3
+    92      00C                     	ds	2
+    93      00E                     main@time:
+    94                           
+    95                           ; 2 bytes @ 0x5
+    96      00E                     	ds	2
+    97      010                     main@timeset:
+    98                           
+    99                           ; 2 bytes @ 0x7
+   100      010                     	ds	2
+   101      012                     main@flag:
+   102                           
+   103                           ; 1 bytes @ 0x9
+   104      012                     	ds	1
+   105                           
+   106                           	psect	maintext
+   107      0C2                     __pmaintext:	
+   108 ;;
+   109 ;;Main: autosize = 0, tempsize = 3, incstack = 0, save=0
+   110 ;;
+   111 ;; *************** function _main *****************
+   112 ;; Defined at:
+   113 ;;		line 20 in file "file.c"
+   114 ;; Parameters:    Size  Location     Type
+   115 ;;		None
+   116 ;; Auto vars:     Size  Location     Type
+   117 ;;  timeset         2    7[BANK0 ] unsigned int 
+   118 ;;  time            2    5[BANK0 ] unsigned int 
+   119 ;;  i               2    3[BANK0 ] int 
+   120 ;;  flag            1    9[BANK0 ] unsigned char 
+   121 ;; Return value:  Size  Location     Type
+   122 ;;                  1   20[None  ] void 
+   123 ;; Registers used:
+   124 ;;		wreg, fsr0l, fsr0h, status,2, status,0, btemp+0, btemp+1, btemp+2, btemp+3
+   125 ;; Tracked objects:
+   126 ;;		On entry : B00/0
+   127 ;;		On exit  : 0/0
+   128 ;;		Unchanged: 0/0
+   129 ;; Data sizes:     COMMON   BANK0
+   130 ;;      Params:         0       0
+   131 ;;      Locals:         0       7
+   132 ;;      Temps:          0       3
+   133 ;;      Totals:         0      10
+   134 ;;Total ram usage:       10 bytes
+   135 ;; This function calls:
+   136 ;;		Nothing
+   137 ;; This function is called by:
+   138 ;;		Startup code after reset
+   139 ;; This function uses a non-reentrant model
+   140 ;;
+   141                           
+   142      0C2                     _main:	
+   143                           ;psect for function _main
+   144                           
+   145      0C2                     l625:	
+   146                           ;incstack = 0
+   147                           ; Regs used in _main: [wreg-fsr0h+status,2-btemp+3]
+   148                           
+   149                           
+   150                           ;file.c: 23:         if(timeset==0 && !flag){
+   151      0C2  0067               	clrf	7	;volatile
+   152      0C3                     l627:
+   153                           
+   154                           ;file.c: 24:             time=60;
+   155      0C3  0C0C               	movlw	12
+   156      0C4  0006               	tris	6
+   157      0C5                     l629:
+   158                           
+   159                           ;file.c: 25:             GP0 = 1;
+   160      0C5  0066               	clrf	6	;volatile
+   161      0C6                     l631:
+   162                           
+   163                           ;file.c: 26:             _delay((unsigned long)((500)*(4000000/4000.0)));
+   164      0C6  0072               	clrf	main@flag
+   165      0C7                     l633:
+   166                           
+   167                           ;file.c: 27:             GP0 = 0;
+   168      0C7  0070               	clrf	main@timeset
+   169      0C8  0071               	clrf	main@timeset+1
+   170      0C9                     l635:
+   171                           
+   172                           ;file.c: 28:             _delay((unsigned long)((500)*(4000000/4000.0)));
+   173      0C9  006E               	clrf	main@time
+   174      0CA  006F               	clrf	main@time+1
+   175      0CB                     l637:
+   176                           
+   177                           ;file.c: 31:             time=180;;file.c: 32:             GP0 = 1;
+   178      0CB  0746               	btfss	6,2	;volatile
+   179      0CC  0ACE               	goto	u191
+   180      0CD  0ACF               	goto	u190
+   181      0CE                     u191:
+   182      0CE  0AF5               	goto	l651
+   183      0CF                     u190:
+   184      0CF                     l639:
+   185      0CF  0212               	movf	main@flag,w
+   186      0D0  0743               	btfss	3,2
+   187      0D1  0AD3               	goto	u201
+   188      0D2  0AD4               	goto	u200
+   189      0D3                     u201:
+   190      0D3  0AF5               	goto	l651
+   191      0D4                     u200:
+   192      0D4                     l641:
+   193                           
+   194                           ;file.c: 33:             _delay((unsigned long)((200)*(4000000/4000.0)));
+   195      0D4  0C41               	movlw	65
+   196      0D5  002A               	movwf	??_main+1
+   197      0D6  0CEE               	movlw	238
+   198      0D7  0029               	movwf	??_main
+   199      0D8                     u377:
+   200      0D8  02E9               	decfsz	??_main,f
+   201      0D9  0AD8               	goto	u377
+   202      0DA  02EA               	decfsz	??_main+1,f
+   203      0DB  0AD8               	goto	u377
+   204      0DC  0000               	nop
+   205      0DD                     l643:	
+   206                           ;file.c: 34:             GP0 = 0;
+   207                           
+   208      0DD  0646               	btfsc	6,2	;volatile
+   209      0DE  0AE0               	goto	u211
+   210      0DF  0AE1               	goto	u210
+   211      0E0                     u211:
+   212      0E0  0ADD               	goto	l643
+   213      0E1                     u210:
+   214      0E1                     l645:
+   215                           
+   216                           ;file.c: 35:             _delay((unsigned long)((200)*(4000000/4000.0)));
+   217      0E1  0C01               	movlw	1
+   218      0E2  003C               	movwf	btemp
+   219      0E3  007D               	clrf	btemp+1
+   220      0E4  021C               	movf	wtemp0,w
+   221      0E5  01F0               	addwf	main@timeset,f
+   222      0E6  0603               	skipnc
+   223      0E7  02B1               	incf	main@timeset+1,f
+   224      0E8  021D               	movf	wtemp0+1,w
+   225      0E9  01F1               	addwf	main@timeset+1,f
+   226      0EA                     l647:
+   227                           
+   228                           ;file.c: 36:         }
+   229      0EA  0C00               	movlw	0
+   230      0EB  0091               	subwf	main@timeset+1,w
+   231      0EC  0C03               	movlw	3
+   232      0ED  0643               	skipnz
+   233      0EE  0090               	subwf	main@timeset,w
+   234      0EF  0703               	skipc
+   235      0F0  0AF2               	goto	u221
+   236      0F1  0AF3               	goto	u220
+   237      0F2                     u221:
+   238      0F2  0AF5               	goto	l651
+   239      0F3                     u220:
+   240      0F3                     l649:
+   241      0F3  0070               	clrf	main@timeset
+   242      0F4  0071               	clrf	main@timeset+1
+   243      0F5                     l651:
+   244                           
+   245                           ;file.c: 40:             _delay((unsigned long)((100)*(4000000/4000.0)));
+   246      0F5  0210               	movf	main@timeset,w
+   247      0F6  0111               	iorwf	main@timeset+1,w
+   248      0F7  0743               	btfss	3,2
+   249      0F8  0AFA               	goto	u231
+   250      0F9  0AFB               	goto	u230
+   251      0FA                     u231:
+   252      0FA  0B21               	goto	l663
+   253      0FB                     u230:
+   254      0FB                     l653:
+   255      0FB  0212               	movf	main@flag,w
+   256      0FC  0743               	btfss	3,2
+   257      0FD  0AFF               	goto	u241
+   258      0FE  0B00               	goto	u240
+   259      0FF                     u241:
+   260      0FF  0B21               	goto	l663
+   261      100                     u240:
+   262      100                     l655:
+   263                           
+   264                           ;file.c: 41:             GP0 = 0;
+   265      100  0C3C               	movlw	60
+   266      101  002E               	movwf	main@time
+   267      102  0C00               	movlw	0
+   268      103  002F               	movwf	main@time+1
+   269      104                     l657:
+   270                           
+   271                           ;file.c: 42:             _delay((unsigned long)((100)*(4000000/4000.0)));
+   272      104  0506               	bsf	6,0	;volatile
+   273      105                     l659:
+   274                           
+   275                           ;file.c: 43:         }
+   276      105  0C03               	movlw	3
+   277      106  002B               	movwf	??_main+2
+   278      107  0C8A               	movlw	138
+   279      108  002A               	movwf	??_main+1
+   280      109  0C55               	movlw	85
+   281      10A  0029               	movwf	??_main
+   282      10B                     u387:
+   283      10B  02E9               	decfsz	??_main,f
+   284      10C  0B0B               	goto	u387
+   285      10D  02EA               	decfsz	??_main+1,f
+   286      10E  0B0B               	goto	u387
+   287      10F  02EB               	decfsz	??_main+2,f
+   288      110  0B0B               	goto	u387
+   289      111  0B12               	nop2
+   290                           
+   291                           ;file.c: 44: 
+   292      112  0406               	bcf	6,0	;volatile
+   293      113                     l661:
+   294                           
+   295                           ;file.c: 45:         if(GP3==1){
+   296      113  0C03               	movlw	3
+   297      114  002B               	movwf	??_main+2
+   298      115  0C8A               	movlw	138
+   299      116  002A               	movwf	??_main+1
+   300      117  0C55               	movlw	85
+   301      118  0029               	movwf	??_main
+   302      119                     u397:
+   303      119  02E9               	decfsz	??_main,f
+   304      11A  0B19               	goto	u397
+   305      11B  02EA               	decfsz	??_main+1,f
+   306      11C  0B19               	goto	u397
+   307      11D  02EB               	decfsz	??_main+2,f
+   308      11E  0B19               	goto	u397
+   309      11F  0B20               	nop2
+   310                           
+   311                           ;file.c: 47:             flag = 1;
+   312      120  0B71               	goto	l687
+   313      121                     l663:
+   314      121  00D0               	decf	main@timeset,w
+   315      122  0111               	iorwf	main@timeset+1,w
+   316      123  0743               	btfss	3,2
+   317      124  0B26               	goto	u251
+   318      125  0B27               	goto	u250
+   319      126                     u251:
+   320      126  0B4D               	goto	l675
+   321      127                     u250:
+   322      127                     l665:
+   323      127  0212               	movf	main@flag,w
+   324      128  0743               	btfss	3,2
+   325      129  0B2B               	goto	u261
+   326      12A  0B2C               	goto	u260
+   327      12B                     u261:
+   328      12B  0B4D               	goto	l675
+   329      12C                     u260:
+   330      12C                     l667:
+   331                           
+   332                           ;file.c: 48:             _delay((unsigned long)((50)*(4000000/4000.0)));
+   333      12C  0CB4               	movlw	180
+   334      12D  002E               	movwf	main@time
+   335      12E  0C00               	movlw	0
+   336      12F  002F               	movwf	main@time+1
+   337      130                     l669:
+   338                           
+   339                           ;file.c: 49:         }
+   340      130  0506               	bsf	6,0	;volatile
+   341      131                     l671:
+   342                           
+   343                           ;file.c: 50: 
+   344      131  0C02               	movlw	2
+   345      132  002B               	movwf	??_main+2
+   346      133  0C04               	movlw	4
+   347      134  002A               	movwf	??_main+1
+   348      135  0CBA               	movlw	186
+   349      136  0029               	movwf	??_main
+   350      137                     u407:
+   351      137  02E9               	decfsz	??_main,f
+   352      138  0B37               	goto	u407
+   353      139  02EA               	decfsz	??_main+1,f
+   354      13A  0B37               	goto	u407
+   355      13B  02EB               	decfsz	??_main+2,f
+   356      13C  0B37               	goto	u407
+   357      13D  0000               	nop
+   358                           
+   359                           ;file.c: 51:         if(flag){
+   360      13E  0406               	bcf	6,0	;volatile
+   361      13F                     l673:
+   362                           
+   363                           ;file.c: 52:             if(time>0){
+   364      13F  0C02               	movlw	2
+   365      140  002B               	movwf	??_main+2
+   366      141  0C04               	movlw	4
+   367      142  002A               	movwf	??_main+1
+   368      143  0CBA               	movlw	186
+   369      144  0029               	movwf	??_main
+   370      145                     u417:
+   371      145  02E9               	decfsz	??_main,f
+   372      146  0B45               	goto	u417
+   373      147  02EA               	decfsz	??_main+1,f
+   374      148  0B45               	goto	u417
+   375      149  02EB               	decfsz	??_main+2,f
+   376      14A  0B45               	goto	u417
+   377      14B  0000               	nop
+   378                           
+   379                           ;file.c: 53:                 time--;
+   380      14C  0B71               	goto	l687
+   381      14D                     l675:
+   382      14D  0C02               	movlw	2
+   383      14E  0190               	xorwf	main@timeset,w
+   384      14F  0111               	iorwf	main@timeset+1,w
+   385      150  0743               	btfss	3,2
+   386      151  0B53               	goto	u271
+   387      152  0B54               	goto	u270
+   388      153                     u271:
+   389      153  0B71               	goto	l687
+   390      154                     u270:
+   391      154                     l677:
+   392      154  0212               	movf	main@flag,w
+   393      155  0743               	btfss	3,2
+   394      156  0B58               	goto	u281
+   395      157  0B59               	goto	u280
+   396      158                     u281:
+   397      158  0B71               	goto	l687
+   398      159                     u280:
+   399      159                     l679:
+   400                           
+   401                           ;file.c: 55:                 if(time<=10){
+   402      159  0C2C               	movlw	44
+   403      15A  002E               	movwf	main@time
+   404      15B  0C01               	movlw	1
+   405      15C  002F               	movwf	main@time+1
+   406      15D                     l681:
+   407                           
+   408                           ;file.c: 56:                     GP0=1;
+   409      15D  0506               	bsf	6,0	;volatile
+   410      15E                     l683:
+   411                           
+   412                           ;file.c: 57:                 }
+   413      15E  0C82               	movlw	130
+   414      15F  002A               	movwf	??_main+1
+   415      160  0CDD               	movlw	221
+   416      161  0029               	movwf	??_main
+   417      162                     u427:
+   418      162  02E9               	decfsz	??_main,f
+   419      163  0B62               	goto	u427
+   420      164  02EA               	decfsz	??_main+1,f
+   421      165  0B62               	goto	u427
+   422      166  0B67               	nop2
+   423                           
+   424                           ;file.c: 58:             }
+   425      167  0406               	bcf	6,0	;volatile
+   426      168                     l685:
+   427                           
+   428                           ;file.c: 59:             else{
+   429      168  0C82               	movlw	130
+   430      169  002A               	movwf	??_main+1
+   431      16A  0CDD               	movlw	221
+   432      16B  0029               	movwf	??_main
+   433      16C                     u437:
+   434      16C  02E9               	decfsz	??_main,f
+   435      16D  0B6C               	goto	u437
+   436      16E  02EA               	decfsz	??_main+1,f
+   437      16F  0B6C               	goto	u437
+   438      170  0B71               	nop2
+   439      171                     l687:
+   440                           
+   441                           ;file.c: 62:                     _delay((unsigned long)((1000)*(4000000/4000.0)));
+   442      171  0766               	btfss	6,3	;volatile
+   443      172  0B74               	goto	u291
+   444      173  0B75               	goto	u290
+   445      174                     u291:
+   446      174  0B84               	goto	l697
+   447      175                     u290:
+   448      175                     l691:
+   449      175  0666               	btfsc	6,3	;volatile
+   450      176  0B78               	goto	u301
+   451      177  0B79               	goto	u300
+   452      178                     u301:
+   453      178  0B75               	goto	l691
+   454      179                     u300:
+   455      179                     l693:
+   456                           
+   457                           ;file.c: 64:                     _delay((unsigned long)((1000)*(4000000/4000.0)));
+   458      179  0C01               	movlw	1
+   459      17A  0032               	movwf	main@flag
+   460      17B                     l695:
+   461                           
+   462                           ;file.c: 65:                 }
+   463      17B  0C41               	movlw	65
+   464      17C  002A               	movwf	??_main+1
+   465      17D  0CEE               	movlw	238
+   466      17E  0029               	movwf	??_main
+   467      17F                     u447:
+   468      17F  02E9               	decfsz	??_main,f
+   469      180  0B7F               	goto	u447
+   470      181  02EA               	decfsz	??_main+1,f
+   471      182  0B7F               	goto	u447
+   472      183  0000               	nop
+   473      184                     l697:
+   474                           
+   475                           ;file.c: 68:             }
+   476      184  0212               	movf	main@flag,w
+   477      185  0643               	btfsc	3,2
+   478      186  0B88               	goto	u311
+   479      187  0B89               	goto	u310
+   480      188                     u311:
+   481      188  0BFC               	goto	l737
+   482      189                     u310:
+   483      189                     l699:
+   484                           
+   485                           ;file.c: 69:             if(GP3==1){
+   486      189  020E               	movf	main@time,w
+   487      18A  010F               	iorwf	main@time+1,w
+   488      18B  0643               	btfsc	3,2
+   489      18C  0B8E               	goto	u321
+   490      18D  0B8F               	goto	u320
+   491      18E                     u321:
+   492      18E  0BB0               	goto	l709
+   493      18F                     u320:
+   494      18F                     l701:
+   495                           
+   496                           ;file.c: 70:                 while(GP3==1);
+   497      18F  0C01               	movlw	1
+   498      190  003C               	movwf	btemp
+   499      191  007D               	clrf	btemp+1
+   500      192  021C               	movf	wtemp0,w
+   501      193  00AE               	subwf	main@time,f
+   502      194  021D               	movf	wtemp0+1,w
+   503      195  0703               	skipc
+   504      196  00EF               	decf	main@time+1,f
+   505      197  00AF               	subwf	main@time+1,f
+   506      198                     l703:
+   507                           
+   508                           ;file.c: 71:                 flag=0;
+   509      198  0C0A               	movlw	10
+   510      199  002B               	movwf	??_main+2
+   511      19A  0C15               	movlw	21
+   512      19B  002A               	movwf	??_main+1
+   513      19C  0CA4               	movlw	164
+   514      19D  0029               	movwf	??_main
+   515      19E                     u457:
+   516      19E  02E9               	decfsz	??_main,f
+   517      19F  0B9E               	goto	u457
+   518      1A0  02EA               	decfsz	??_main+1,f
+   519      1A1  0B9E               	goto	u457
+   520      1A2  02EB               	decfsz	??_main+2,f
+   521      1A3  0B9E               	goto	u457
+   522      1A4  0000               	nop
+   523      1A5                     l705:
+   524                           
+   525                           ;file.c: 72:                 _delay((unsigned long)((50)*(4000000/4000.0)));
+   526      1A5  0C00               	movlw	0
+   527      1A6  008F               	subwf	main@time+1,w
+   528      1A7  0C0B               	movlw	11
+   529      1A8  0643               	skipnz
+   530      1A9  008E               	subwf	main@time,w
+   531      1AA  0603               	skipnc
+   532      1AB  0BAD               	goto	u331
+   533      1AC  0BAE               	goto	u330
+   534      1AD                     u331:
+   535      1AD  0BE9               	goto	l727
+   536      1AE                     u330:
+   537      1AE                     l707:
+   538                           
+   539                           ;file.c: 73:             }
+   540      1AE  0506               	bsf	6,0	;volatile
+   541      1AF  0BE9               	goto	l727
+   542      1B0                     l709:
+   543                           
+   544                           ;file.c: 77:         }
+   545      1B0  006C               	clrf	main@i
+   546      1B1  006D               	clrf	main@i+1
+   547      1B2                     l715:
+   548                           
+   549                           ;file.c: 78:     }
+   550      1B2  0526               	bsf	6,1	;volatile
+   551      1B3                     l717:
+   552                           
+   553                           ;file.c: 79: }
+   554      1B3  0C06               	movlw	6
+   555      1B4  002B               	movwf	??_main+2
+   556      1B5  0C13               	movlw	19
+   557      1B6  002A               	movwf	??_main+1
+   558      1B7  0CAD               	movlw	173
+   559      1B8  0029               	movwf	??_main
+   560      1B9                     u467:
+   561      1B9  02E9               	decfsz	??_main,f
+   562      1BA  0BB9               	goto	u467
+   563      1BB  02EA               	decfsz	??_main+1,f
+   564      1BC  0BB9               	goto	u467
+   565      1BD  02EB               	decfsz	??_main+2,f
+   566      1BE  0BB9               	goto	u467
+   567      1BF  0BC0               	nop2
+   568      1C0                     l719:
+   569      1C0  0426               	bcf	6,1	;volatile
+   570      1C1  0C06               	movlw	6
+   571      1C2  002B               	movwf	??_main+2
+   572      1C3  0C13               	movlw	19
+   573      1C4  002A               	movwf	??_main+1
+   574      1C5  0CAD               	movlw	173
+   575      1C6  0029               	movwf	??_main
+   576      1C7                     u477:
+   577      1C7  02E9               	decfsz	??_main,f
+   578      1C8  0BC7               	goto	u477
+   579      1C9  02EA               	decfsz	??_main+1,f
+   580      1CA  0BC7               	goto	u477
+   581      1CB  02EB               	decfsz	??_main+2,f
+   582      1CC  0BC7               	goto	u477
+   583      1CD  0BCE               	nop2
+   584      1CE                     l721:
+   585      1CE  0C01               	movlw	1
+   586      1CF  003C               	movwf	btemp
+   587      1D0  007D               	clrf	btemp+1
+   588      1D1  021C               	movf	wtemp0,w
+   589      1D2  01EC               	addwf	main@i,f
+   590      1D3  0603               	skipnc
+   591      1D4  02AD               	incf	main@i+1,f
+   592      1D5  021D               	movf	wtemp0+1,w
+   593      1D6  01ED               	addwf	main@i+1,f
+   594      1D7                     l723:
+   595      1D7  020D               	movf	main@i+1,w
+   596      1D8  003F               	movwf	btemp+3
+   597      1D9  020C               	movf	main@i,w
+   598      1DA  003E               	movwf	btemp+2
+   599      1DB  021F               	movf	wtemp1+1,w
+   600      1DC  0F80               	xorlw	128
+   601      1DD  003C               	movwf	btemp
+   602      1DE  0C80               	movlw	128
+   603      1DF  009C               	subwf	btemp,w
+   604      1E0  0743               	skipz
+   605      1E1  0BE4               	goto	u345
+   606      1E2  0C05               	movlw	5
+   607      1E3  009E               	subwf	wtemp1,w
+   608      1E4                     u345:
+   609      1E4  0703               	skipc
+   610      1E5  0BE7               	goto	u341
+   611      1E6  0BE8               	goto	u340
+   612      1E7                     u341:
+   613      1E7  0BB2               	goto	l715
+   614      1E8                     u340:
+   615      1E8                     l725:
+   616      1E8  0072               	clrf	main@flag
+   617      1E9                     l727:
+   618      1E9  0766               	btfss	6,3	;volatile
+   619      1EA  0BEC               	goto	u351
+   620      1EB  0BED               	goto	u350
+   621      1EC                     u351:
+   622      1EC  0ACB               	goto	l637
+   623      1ED                     u350:
+   624      1ED                     l731:
+   625      1ED  0666               	btfsc	6,3	;volatile
+   626      1EE  0BF0               	goto	u361
+   627      1EF  0BF1               	goto	u360
+   628      1F0                     u361:
+   629      1F0  0BED               	goto	l731
+   630      1F1                     u360:
+   631      1F1                     l733:
+   632      1F1  0072               	clrf	main@flag
+   633      1F2                     l735:
+   634      1F2  0C41               	movlw	65
+   635      1F3  002A               	movwf	??_main+1
+   636      1F4  0CEE               	movlw	238
+   637      1F5  0029               	movwf	??_main
+   638      1F6                     u487:
+   639      1F6  02E9               	decfsz	??_main,f
+   640      1F7  0BF6               	goto	u487
+   641      1F8  02EA               	decfsz	??_main+1,f
+   642      1F9  0BF6               	goto	u487
+   643      1FA  0000               	nop
+   644      1FB  0ACB               	goto	l637
+   645      1FC                     l737:
+   646      1FC  0406               	bcf	6,0	;volatile
+   647      1FD  0ACB               	goto	l637
+   648      1FE  0A00               	ljmp	start
+   649      1FF                     __end_of_main:
+   650      000                     ___latbits      equ	0
+   651      01C                     btemp           set	28	;btemp
+   652      01C                     wtemp0          set	28
+   653      01E                     wtemp1          set	30
+   654      01C                     ttemp0          set	28
+   655      01C                     ltemp0          set	28
+   656                           
+   657                           	psect	config
+   658                           
+   659                           ;Config register CONFIG @ 0xFFF
+   660                           ;	Internal Oscillator Frequency Select bit
+   661                           ;	IOSCFS = 0x1, unprogrammed default
+   662                           ;	Master Clear Pull-up Enable bit
+   663                           ;	MCPU = 0x1, unprogrammed default
+   664                           ;	Watchdog Timer Enable bit
+   665                           ;	WDTE = OFF, WDT disabled
+   666                           ;	Code protection bit
+   667                           ;	CP = OFF, Code protection off
+   668                           ;	GP3/MCLR Pin Function Select bit
+   669                           ;	MCLRE = OFF, GP3/MCLR pin function is digital I/O, MCLR internally tied to VDD
+   670      FFF                     	org	4095
+   671      FFF  0FEB               	dw	4075
+
+Data Sizes:
+    Strings     0
+    Constant    0
+    Data        0
+    BSS         0
+    Persistent  0
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMMON            0      0       0
+    BANK0            21     10      10
+
+Pointer List with Targets:
+
+    None.
+
+Critical Paths under _main in COMMON
+
+    None.
+
+Critical Paths under _main in BANK0
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                10    10      0     300
+                                              0 BANK0     10    10      0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 0
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+
+Address spaces:
+Name               Size   Autos  Total    Usage
+BITCOMMON            0      0       0      0.0%
+BITBANK0            21      0       0      0.0%
+COMMON               0      0       0      0.0%
+BANK0               21     10      10     47.6%
+STACK                0      0       0      0.0%
+DATA                 0      0      10      0.0%
+
+
+Microchip Technology PIC Macro Assembler V3.00 build 20241204225717 
+Symbol Table                                                                                   Sun Nov 02 20:29:32 2025
+
+                     fsr 0004                      l701 018F                      l703 0198  
+                    l631 00C6                      l721 01CE                      l705 01A5  
+                    l641 00D4                      l633 00C7                      l625 00C2  
+                    l731 01ED                      l723 01D7                      l715 01B2  
+                    l707 01AE                      l643 00DD                      l651 00F5  
+                    l635 00C9                      l627 00C3                      l733 01F1  
+                    l725 01E8                      l717 01B3                      l709 01B0  
+                    l661 0113                      l653 00FB                      l645 00E1  
+                    l637 00CB                      l629 00C5                      l735 01F2  
+                    l719 01C0                      l727 01E9                      l671 0131  
+                    l655 0100                      l663 0121                      l647 00EA  
+                    l639 00CF                      l737 01FC                      l681 015D  
+                    l673 013F                      l665 0127                      l657 0104  
+                    l649 00F3                      l691 0175                      l683 015E  
+                    l667 012C                      l675 014D                      l659 0105  
+                    l693 0179                      l685 0168                      l677 0154  
+                    l669 0130                      l695 017B                      l679 0159  
+                    l687 0171                      l697 0184                      l699 0189  
+                    _GP0 0030                      _GP1 0031                      _GP2 0032  
+                    _GP3 0033                      u200 00D4                      u201 00D3  
+                    u210 00E1                      u211 00E0                      u300 0179  
+                    u220 00F3                      u301 0178                      u221 00F2  
+                    u310 0189                      u230 00FB                      u311 0188  
+                    u231 00FA                      u320 018F                      u240 0100  
+                    u321 018E                      u241 00FF                      u330 01AE  
+                    u250 0127                      u331 01AD                      u251 0126  
+                    u340 01E8                      u260 012C                      u341 01E7  
+                    u261 012B                      u350 01ED                      u270 0154  
+                    u190 00CF                      u351 01EC                      u271 0153  
+                    u407 0137                      u191 00CE                      u360 01F1  
+                    u280 0159                      u361 01F0                      u345 01E4  
+                    u281 0158                      u417 0145                      u290 0175  
+                    u291 0174                      u427 0162                      u437 016C  
+                    u447 017F                      u457 019E                      u377 00D8  
+                    u467 01B9                      u387 010B                      u477 01C7  
+                    u397 0119                      u487 01F6                     _GPIO 0006  
+                   _main 00C2                     btemp 001C              main@timeset 0010  
+                   start 0000                    ?_main 0009                    main@i 000C  
+                  ltemp0 001C                    ttemp0 001C                    status 0003  
+                  wtemp0 001C                    wtemp1 001E          __initialization 0001  
+           __end_of_main 01FF                   ??_main 0009                   _ADCON0 0007  
+__end_of__initialization 0001               __pmaintext 00C2     end_of_initialization 0001  
+    start_initialization 0001                ___latbits 0000            __pcstackBANK0 0009  
+               _TRISGPIO 0006                 main@flag 0012                 main@time 000E  

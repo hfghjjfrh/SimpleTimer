@@ -1,0 +1,322 @@
+Version 4.0 HI-TECH Software Intermediate Code
+[p mainexit ]
+"305 C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 305: extern volatile unsigned char ADCON0 __attribute__((address(0x007)));
+[v _ADCON0 `Vuc ~T0 @X0 0 e@7 ]
+"465
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 465: extern volatile __control unsigned char TRISGPIO __attribute__((address(0x006)));
+[v _TRISGPIO `VWuc ~T0 @X0 0 e@6 ]
+"267
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 267: extern volatile unsigned char GPIO __attribute__((address(0x006)));
+[v _GPIO `Vuc ~T0 @X0 0 e@6 ]
+"70
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 70: extern volatile unsigned char TMR0 __attribute__((address(0x001)));
+[v _TMR0 `Vuc ~T0 @X0 0 e@1 ]
+"567
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 567: extern volatile __bit GP0 __attribute__((address(0x30)));
+[v _GP0 `Vb ~T0 @X0 0 e@48 ]
+"570
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 570: extern volatile __bit GP1 __attribute__((address(0x31)));
+[v _GP1 `Vb ~T0 @X0 0 e@49 ]
+"573
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 573: extern volatile __bit GP2 __attribute__((address(0x32)));
+[v _GP2 `Vb ~T0 @X0 0 e@50 ]
+[v F164 `(v ~T0 @X0 1 tf1`ul ]
+"20 C:\Program Files\Microchip\xc8\v3.00\pic\include/builtins.h
+[v __delay `JF164 ~T0 @X0 0 e ]
+[p i __delay ]
+"576 C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 576: extern volatile __bit GP3 __attribute__((address(0x33)));
+[v _GP3 `Vb ~T0 @X0 0 e@51 ]
+"52 C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 52: __asm("INDF equ 00h");
+[; <" INDF equ 00h ;# ">
+"72
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 72: __asm("TMR0 equ 01h");
+[; <" TMR0 equ 01h ;# ">
+"92
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 92: __asm("PCL equ 02h");
+[; <" PCL equ 02h ;# ">
+"112
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 112: __asm("STATUS equ 03h");
+[; <" STATUS equ 03h ;# ">
+"178
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 178: __asm("FSR equ 04h");
+[; <" FSR equ 04h ;# ">
+"198
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 198: __asm("OSCCAL equ 05h");
+[; <" OSCCAL equ 05h ;# ">
+"269
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 269: __asm("GPIO equ 06h");
+[; <" GPIO equ 06h ;# ">
+"307
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 307: __asm("ADCON0 equ 07h");
+[; <" ADCON0 equ 07h ;# ">
+"389
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h: 389: __asm("ADRES equ 08h");
+[; <" ADRES equ 08h ;# ">
+"10 file2.c
+[; ;file2.c: 10:     unsigned int time = 0;
+[p x WDTE  =  OFF ]
+"11
+[; ;file2.c: 11:     unsigned int t0count = 0;
+[p x CP      =  OFF ]
+"12
+[; ;file2.c: 12: 
+[p x MCLRE  =  OFF ]
+[v $root$_main `(v ~T0 @X0 0 e ]
+"16
+[; ;file2.c: 16: 
+[v _main `(v ~T0 @X0 1 ef ]
+"17
+[; ;file2.c: 17:     int i;
+{
+[e :U _main ]
+[f ]
+"18
+[; ;file2.c: 18: 
+[e = _ADCON0 -> -> 0 `i `uc ]
+"19
+[; ;file2.c: 19:     while (1)
+[e = _TRISGPIO -> -> 12 `i `uc ]
+"20
+[; ;file2.c: 20:     {
+[e = _GPIO -> -> 0 `i `uc ]
+"22
+[; ;file2.c: 22:         GP1 = 0;
+[v _flag `uc ~T0 @X0 1 a ]
+[e = _flag -> -> 0 `i `uc ]
+"23
+[; ;file2.c: 23: 
+[v _timeset `ui ~T0 @X0 1 a ]
+[e = _timeset -> -> 0 `i `ui ]
+"24
+[; ;file2.c: 24: 
+[v _time `ui ~T0 @X0 1 a ]
+[e = _time -> -> 0 `i `ui ]
+"25
+[; ;file2.c: 25:         if(GP2 == 1 && !flag){
+[v _t0count `ui ~T0 @X0 1 a ]
+[e = _t0count -> -> 0 `i `ui ]
+"29
+[; ;file2.c: 29:             if(timeset > 2) timeset = 0;
+[e = _TMR0 -> -> 0 `i `uc ]
+"31
+[; ;file2.c: 31: 
+[v _i `i ~T0 @X0 1 a ]
+"33
+[; ;file2.c: 33:         if(!flag){
+[e :U 30 ]
+"34
+[; ;file2.c: 34:             switch(timeset){
+{
+"35
+[; ;file2.c: 35:                 case 0: time = 12; GP0 = 1; _delay((unsigned long)((200)*(4000000/4000.0))); GP0 = 0; _delay((unsigned long)((200)*(4000000/4000.0))); break;
+[e = _GP0 -> -> 0 `i `b ]
+"36
+[; ;file2.c: 36:                 case 1: time = 180; GP0 = 1; _delay((unsigned long)((100)*(4000000/4000.0))); GP0 = 0; _delay((unsigned long)((100)*(4000000/4000.0))); break;
+[e = _GP1 -> -> 0 `i `b ]
+"39
+[; ;file2.c: 39:         }
+[e $ ! && == -> _GP2 `i -> 1 `i ! != -> _flag `i -> 0 `i 32  ]
+{
+"40
+[; ;file2.c: 40: 
+[e ( __delay (1 -> * -> -> 50 `i `d / -> -> 4000000 `l `d .4000.0 `ul ]
+"41
+[; ;file2.c: 41: 
+[e $U 33  ]
+[e :U 34 ]
+[e :U 33 ]
+[e $ == -> _GP2 `i -> 1 `i 34  ]
+[e :U 35 ]
+"42
+[; ;file2.c: 42:         if(GP3 == 1 && !flag){
+[e ++ _timeset -> -> 1 `i `ui ]
+"43
+[; ;file2.c: 43:             _delay((unsigned long)((50)*(4000000/4000.0)));
+[e $ ! > _timeset -> -> 2 `i `ui 36  ]
+[e = _timeset -> -> 0 `i `ui ]
+[e :U 36 ]
+"44
+[; ;file2.c: 44:             while(GP3 == 1);
+}
+[e :U 32 ]
+"47
+[; ;file2.c: 47: 
+[e $ ! ! != -> _flag `i -> 0 `i 37  ]
+{
+"48
+[; ;file2.c: 48: 
+[e $U 39  ]
+{
+"49
+[; ;file2.c: 49:         if(flag){
+[e :U 40 ]
+[e = _time -> -> 12 `i `ui ]
+[e = _GP0 -> -> 1 `i `b ]
+[e ( __delay (1 -> * -> -> 200 `i `d / -> -> 4000000 `l `d .4000.0 `ul ]
+[e = _GP0 -> -> 0 `i `b ]
+[e ( __delay (1 -> * -> -> 200 `i `d / -> -> 4000000 `l `d .4000.0 `ul ]
+[e $U 38  ]
+"50
+[; ;file2.c: 50: 
+[e :U 41 ]
+[e = _time -> -> 180 `i `ui ]
+[e = _GP0 -> -> 1 `i `b ]
+[e ( __delay (1 -> * -> -> 100 `i `d / -> -> 4000000 `l `d .4000.0 `ul ]
+[e = _GP0 -> -> 0 `i `b ]
+[e ( __delay (1 -> * -> -> 100 `i `d / -> -> 4000000 `l `d .4000.0 `ul ]
+[e $U 38  ]
+"51
+[; ;file2.c: 51:             TMR0++;
+[e :U 42 ]
+[e = _time -> -> 300 `i `ui ]
+[e = _GP0 -> -> 1 `i `b ]
+[e ( __delay (1 -> * -> -> 50 `i `d / -> -> 4000000 `l `d .4000.0 `ul ]
+[e = _GP0 -> -> 0 `i `b ]
+[e ( __delay (1 -> * -> -> 50 `i `d / -> -> 4000000 `l `d .4000.0 `ul ]
+[e $U 38  ]
+"52
+[; ;file2.c: 52:             if(TMR0 >= 255){
+}
+[e $U 38  ]
+[e :U 39 ]
+[e [\ _timeset , $ -> -> 0 `i `ui 40
+ , $ -> -> 1 `i `ui 41
+ , $ -> -> 2 `i `ui 42
+ 38 ]
+[e :U 38 ]
+"53
+[; ;file2.c: 53:                 TMR0 = 0;
+}
+[e :U 37 ]
+"56
+[; ;file2.c: 56: 
+[e $ ! && == -> _GP3 `i -> 1 `i ! != -> _flag `i -> 0 `i 43  ]
+{
+"57
+[; ;file2.c: 57:             if(t0count >= 61){
+[e ( __delay (1 -> * -> -> 50 `i `d / -> -> 4000000 `l `d .4000.0 `ul ]
+"58
+[; ;file2.c: 58:                 t0count = 0;
+[e $U 44  ]
+[e :U 45 ]
+[e :U 44 ]
+[e $ == -> _GP3 `i -> 1 `i 45  ]
+[e :U 46 ]
+"59
+[; ;file2.c: 59:                 if(time > 0) time--;
+[e = _flag -> -> 1 `i `uc ]
+"60
+[; ;file2.c: 60: 
+}
+[e :U 43 ]
+"63
+[; ;file2.c: 63:                 else GP1 = 0;
+[e $ ! != -> _flag `i -> 0 `i 47  ]
+{
+"65
+[; ;file2.c: 65: 
+[e ++ _TMR0 -> -> 1 `i `Vuc ]
+"66
+[; ;file2.c: 66:                 if(time == 0){
+[e $ ! >= -> _TMR0 `i -> 255 `i 48  ]
+{
+"67
+[; ;file2.c: 67:                     for(i = 0; i < 5; i++){
+[e = _TMR0 -> -> 0 `i `uc ]
+"68
+[; ;file2.c: 68:                         GP1 = 1;
+[e ++ _t0count -> -> 1 `i `ui ]
+"69
+[; ;file2.c: 69:                         _delay((unsigned long)((500)*(4000000/4000.0)));
+}
+[e :U 48 ]
+"71
+[; ;file2.c: 71:                         _delay((unsigned long)((500)*(4000000/4000.0)));
+[e $ ! >= _t0count -> -> 61 `i `ui 49  ]
+{
+"72
+[; ;file2.c: 72:                     }
+[e = _t0count -> -> 0 `i `ui ]
+"73
+[; ;file2.c: 73:                     flag = 0;
+[e $ ! > _time -> -> 0 `i `ui 50  ]
+[e -- _time -> -> 1 `i `ui ]
+[e :U 50 ]
+"76
+[; ;file2.c: 76: 
+[e $ ! && <= _time -> -> 10 `i `ui > _time -> -> 0 `i `ui 51  ]
+[e = _GP1 -> -> 1 `i `b ]
+[e $U 52  ]
+"77
+[; ;file2.c: 77: 
+[e :U 51 ]
+[e = _GP1 -> -> 0 `i `b ]
+[e :U 52 ]
+"80
+[; ;file2.c: 80:                 while(GP3 == 1);
+[e $ ! == _time -> -> 0 `i `ui 53  ]
+{
+"81
+[; ;file2.c: 81:                 flag = 0;
+{
+[e = _i -> 0 `i ]
+[e $ < _i -> 5 `i 54  ]
+[e $U 55  ]
+[e :U 54 ]
+{
+"82
+[; ;file2.c: 82:             }
+[e = _GP1 -> -> 1 `i `b ]
+"83
+[; ;file2.c: 83:         }
+[e ( __delay (1 -> * -> -> 500 `i `d / -> -> 4000000 `l `d .4000.0 `ul ]
+"84
+[; ;file2.c: 84:     }
+[e = _GP1 -> -> 0 `i `b ]
+"85
+[; ;file2.c: 85: }
+[e ( __delay (1 -> * -> -> 500 `i `d / -> -> 4000000 `l `d .4000.0 `ul ]
+"86
+}
+[e ++ _i -> 1 `i ]
+[e $ < _i -> 5 `i 54  ]
+[e :U 55 ]
+}
+"87
+[e = _flag -> -> 0 `i `uc ]
+"88
+}
+[e :U 53 ]
+"89
+}
+[e :U 49 ]
+"92
+[e $ ! == -> _GP3 `i -> 1 `i 57  ]
+{
+"93
+[e ( __delay (1 -> * -> -> 50 `i `d / -> -> 4000000 `l `d .4000.0 `ul ]
+"94
+[e $U 58  ]
+[e :U 59 ]
+[e :U 58 ]
+[e $ == -> _GP3 `i -> 1 `i 59  ]
+[e :U 60 ]
+"95
+[e = _flag -> -> 0 `i `uc ]
+"96
+}
+[e :U 57 ]
+"97
+}
+[e :U 47 ]
+"98
+}
+[e :U 29 ]
+[e $U 30  ]
+[e :U 31 ]
+"99
+[e :UE 28 ]
+}

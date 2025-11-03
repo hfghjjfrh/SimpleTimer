@@ -1,0 +1,38 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC12 PICREGULAR PIC12COM ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 10F222 ]
+[d frameptr 0 ]
+"10 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"4 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"20 C:\Users\hfghj\MPLABXProjects\SimpleTimer.X\file.c
+[v _main main `(v  1 e 1 0 ]
+"267 C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic10f222.h
+[v _GPIO GPIO `VEuc  1 e 1 @6 ]
+"305
+[v _ADCON0 ADCON0 `VEuc  1 e 1 @7 ]
+"465
+[v _TRISGPIO TRISGPIO `VEWuc  1 e 1 @6 ]
+"567
+[v _GP0 GP0 `VEb  1 e 0 @48 ]
+"570
+[v _GP1 GP1 `VEb  1 e 0 @49 ]
+"573
+[v _GP2 GP2 `VEb  1 e 0 @50 ]
+"576
+[v _GP3 GP3 `VEb  1 e 0 @51 ]
+"20 C:\Users\hfghj\MPLABXProjects\SimpleTimer.X\file.c
+[v _main main `(v  1 e 1 0 ]
+{
+"27
+[v main@timeset timeset `ui  1 a 2 7 ]
+"28
+[v main@time time `ui  1 a 2 5 ]
+"29
+[v main@i i `i  1 a 2 3 ]
+"26
+[v main@flag flag `uc  1 a 1 9 ]
+"96
+} 0

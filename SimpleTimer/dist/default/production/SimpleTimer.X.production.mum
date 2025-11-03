@@ -1,0 +1,8 @@
+
+10F222 Memory Summary:
+    Program space        used   141h (   321) of   200h words   ( 62.7%)
+    Data space           used     Eh (    14) of    17h bytes   ( 60.9%)
+    EEPROM space         None available
+    Configuration bits   used     1h (     1) of     1h word    (100.0%)
+    ID Location space    used     0h (     0) of     4h bytes   (  0.0%)
+
